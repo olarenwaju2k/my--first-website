@@ -62,8 +62,6 @@ input.value = "";
 
 saveTasks();
 updateCounter();
-
-            saveTasks();
         }
     }
 
@@ -82,7 +80,7 @@ updateCounter();
     document.getElementById("taskCounter").innerText =
         "Tasks remaining: " + remaining;
 }
-    }
+    
        function clearTasks() {
     document.getElementById("taskList").innerHTML = "";
     localStorage.removeItem("tasks");
@@ -99,14 +97,15 @@ updateCounter();
       updateCounter(); 
     
     }
-}
+       }
 
     let savedTasks = localStorage.getItem("tasks");
 
     if (savedTasks) {
         document.getElementById("taskList").innerHTML = savedTasks;
-        updateCounter();
     }
+        updateCounter();
+    
 </script>
 </body>
 </html>
