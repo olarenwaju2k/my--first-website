@@ -32,6 +32,7 @@
     <button onclick="clearTasks()">Clear All</button>
 
 <ul id="taskList"></ul>
+    <p id="taskCounter">Tasks remaining: 0</p>
 
      <h1>Welcome to my website!</h1>
      <p>I`m learning web development and AI automation </p>
@@ -54,10 +55,13 @@
             let list = document.getElementById("taskList");
             let item = document.createElement("li");
 
-            item.innerHTML = '<span onclick="this.classList.toggle(\'completed\')">' + task + '</span> <button onclick="editTask(this)">✏️</button> <button onclick="this.parentElement.remove(); saveTasks()">❌</button>';
+            item.innerHTML = '<span onclick="this.classList.toggle(\'completed\'); updateCounter(); saveTasks()">' + task + '</span> <button onclick="editTask(this)">✏️</button> <button onclick="this.parentElement.remove(); saveTasks(); updateCounter()">❌</button>';
 
             list.appendChild(item);
-            input.value = "";
+input.value = "";
+
+saveTasks();
+updateCounter();
 
             saveTasks();
         }
@@ -65,10 +69,24 @@
 
     function saveTasks() {
         localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
+        function updateCounter() {
+    let tasks = document.getElementById("taskList").children;
+    let remaining = 0;
+
+    for (let task of tasks) {
+        if (!task.querySelector("span").classList.contains("completed")) {
+            remaining++;
+        }
+    }
+
+    document.getElementById("taskCounter").innerText =
+        "Tasks remaining: " + remaining;
+}
     }
        function clearTasks() {
     document.getElementById("taskList").innerHTML = "";
     localStorage.removeItem("tasks");
+    updateCounter();
 }
        function editTask(button) {
     let item = button.parentElement;
@@ -76,8 +94,10 @@
     let newTask = prompt("Edit your task:", span.innerText);
 
     if (newTask !== null && newTask.trim() !== "") {
-        span.innerText = newTask;
-        saveTasks();
+       span.innerText = newTask;
+      saveTasks();
+      updateCounter(); 
+    
     }
 }
 
@@ -85,6 +105,7 @@
 
     if (savedTasks) {
         document.getElementById("taskList").innerHTML = savedTasks;
+        updateCounter();
     }
 </script>
 </body>
